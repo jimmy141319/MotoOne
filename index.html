@@ -4,27 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotoOne 安全帽專賣</title>
-  <meta name="description" content="MotoOne 安全帽專賣，提供全罩、3/4、越野、復古安全帽，支援 LINE 直接詢問。">
+  <meta name="description" content="MotoOne 安全帽專賣，提供全罩、3/4、越野、復古安全帽，支援 LINE 直接詢問現貨、價格與尺寸。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header>
-  <div class="wrap">
+  <div class="wrap header-inner">
     <div>
       <h1>MotoOne 安全帽專賣</h1>
       <p class="sub">全罩｜3/4｜越野｜復古</p>
     </div>
-    <a class="line-top" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">LINE客服</a>
+    <a class="line-top" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">
+      LINE 詢問現貨
+    </a>
   </div>
 </header>
+
 <section class="hero">
-  <div class="wrap">
-    <h2>綜合型安全帽商店</h2>
-    <p>先用 10 款商品完成穩定上線版本，之後再逐步擴充到幾百頂庫存展示。現在可以直接用 LINE 詢問商品與價格。</p>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hero-tag">MotoOne Helmet Store</p>
+      <h2>精選安全帽，手機也能快速選購</h2>
+      <p class="hero-text">
+        提供全罩、3/4、越野、復古等熱門帽款。
+        可直接用 LINE 詢問現貨、尺寸、價格，先找到適合你的帽型，再安心下單。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="#products">立即看商品</a>
+        <a class="btn-secondary" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">
+          LINE 客服
+        </a>
+      </div>
+    </div>
   </div>
 </section>
-<section class="toolbar wrap">
+
+<section class="highlights">
+  <div class="wrap highlights-grid">
+    <div class="highlight-card">
+      <h3>熱門帽款整理</h3>
+      <p>先上穩定版商品，之後逐步擴充更多品牌與型號。</p>
+    </div>
+    <div class="highlight-card">
+      <h3>可直接詢問現貨</h3>
+      <p>看到喜歡的商品，可直接用 LINE 詢問現貨與售價。</p>
+    </div>
+    <div class="highlight-card">
+      <h3>手機選購更方便</h3>
+      <p>支援手機瀏覽，快速搜尋類型、品牌與帽款。</p>
+    </div>
+  </div>
+</section>
+
+<section class="category-entry">
+  <div class="wrap">
+    <h2 class="section-title">快速找帽款</h2>
+    <div class="category-grid">
+      <button class="category-card" onclick="setCategory('full', document.querySelectorAll('.filter-btn')[1])">全罩安全帽</button>
+      <button class="category-card" onclick="setCategory('open', document.querySelectorAll('.filter-btn')[2])">3/4 安全帽</button>
+      <button class="category-card" onclick="setCategory('offroad', document.querySelectorAll('.filter-btn')[3])">越野安全帽</button>
+      <button class="category-card" onclick="setCategory('retro', document.querySelectorAll('.filter-btn')[4])">復古安全帽</button>
+    </div>
+  </div>
+</section>
+
+<section class="toolbar wrap" id="products">
+  <h2 class="section-title">全部商品</h2>
+  <p class="section-sub">可搜尋品牌、型號或類型，例如 LS2、ZEUS、FOX、復古。</p>
+
   <input id="searchInput" class="search" type="text" placeholder="搜尋商品，例如 LS2、ZEUS、FOX">
+
   <div class="filters">
     <button class="filter-btn active" onclick="setCategory('all', this)">全部</button>
     <button class="filter-btn" onclick="setCategory('full', this)">全罩</button>
@@ -33,10 +84,33 @@
     <button class="filter-btn" onclick="setCategory('retro', this)">復古</button>
   </div>
 </section>
+
 <main class="wrap">
   <section id="productGrid" class="product-grid"></section>
 </main>
-<footer><div class="wrap">MotoOne Helmet Store</div></footer>
+
+<section class="line-cta">
+  <div class="wrap line-cta-inner">
+    <h2>想問現貨、尺寸、價格？</h2>
+    <p>直接加 LINE，傳商品名稱給我們，回覆更快。</p>
+    <a class="line-big-btn" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">
+      LINE 立即詢問
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong>MotoOne Helmet Store</strong><br>
+      精選安全帽展示與詢問平台
+    </div>
+    <div class="footer-links">
+      <a href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">LINE</a>
+    </div>
+  </div>
+</footer>
+
 <script src="products.js"></script>
 <script src="app.js"></script>
 </body>
