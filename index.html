@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MotoOne 安全帽專賣</title>
-  <meta name="description" content="MotoOne 安全帽專賣，提供全罩、3/4、越野、復古安全帽，支援 LINE 直接詢問現貨、價格與尺寸。">
+  <title>MotoOne 安全帽展示</title>
+  <meta name="description" content="MotoOne 安全帽示例展示與本機詢價草稿，實際型號、價錢及庫存待核實。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,12 +12,10 @@
 <header>
   <div class="wrap header-inner">
     <div>
-      <h1>MotoOne 安全帽專賣</h1>
+      <h1>MotoOne 安全帽展示</h1>
       <p class="sub">全罩｜3/4｜越野｜復古</p>
     </div>
-    <a class="line-top" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">
-      LINE 詢問現貨
-    </a>
+    <a class="line-top" href="#products">查看示例商品</a>
   </div>
 </header>
 
@@ -25,17 +23,14 @@
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="hero-tag">MotoOne Helmet Store</p>
-      <h2>精選安全帽，手機也能快速選購</h2>
+      <h2>瀏覽帽款，整理詢價需求</h2>
       <p class="hero-text">
-        提供全罩、3/4、越野、復古等熱門帽款。
-        可直接用 LINE 詢問現貨、尺寸、價格，先找到適合你的帽型，再安心下單。
+        目前僅有兩款示例；圖片、型號版本、價格及實際庫存均待核實。可建立、編輯與複製詢價草稿，不會送出訊息或接受訂單。
       </p>
 
       <div class="hero-actions">
         <a class="btn-primary" href="#products">立即看商品</a>
-        <a class="btn-secondary" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">
-          LINE 客服
-        </a>
+        
       </div>
     </div>
   </div>
@@ -45,15 +40,15 @@
   <div class="wrap highlights-grid">
     <div class="highlight-card">
       <h3>熱門帽款整理</h3>
-      <p>先上穩定版商品，之後逐步擴充更多品牌與型號。</p>
+      <p>依現有示例瀏覽帽款，不代表實際庫存。</p>
     </div>
     <div class="highlight-card">
-      <h3>可直接詢問現貨</h3>
-      <p>看到喜歡的商品，可直接用 LINE 詢問現貨與售價。</p>
+      <h3>建立詢價草稿</h3>
+      <p>先整理型號、尺寸、現貨與價格問題，待收訊對象確認。</p>
     </div>
     <div class="highlight-card">
-      <h3>手機選購更方便</h3>
-      <p>支援手機瀏覽，快速搜尋類型、品牌與帽款。</p>
+      <h3>分類與搜尋</h3>
+      <p>可依類型、品牌與帽款搜尋。</p>
     </div>
   </div>
 </section>
@@ -74,7 +69,7 @@
   <h2 class="section-title">全部商品</h2>
   <p class="section-sub">可搜尋品牌、型號或類型，例如 LS2、ZEUS、FOX、復古。</p>
 
-  <input id="searchInput" class="search" type="text" placeholder="搜尋商品，例如 LS2、ZEUS、FOX">
+  <input id="searchInput" class="search" type="search" aria-label="搜尋商品" placeholder="搜尋商品，例如 LS2、Biltwell">
 
   <div class="filters">
     <button class="filter-btn active" onclick="setCategory('all', this)">全部</button>
@@ -86,16 +81,26 @@
 </section>
 
 <main class="wrap">
-  <section id="productGrid" class="product-grid"></section>
+  <section id="inquiryPanel" class="inquiry-panel" hidden aria-labelledby="inquiryTitle">
+    <h2 id="inquiryTitle">詢價草稿</h2>
+    <p>草稿可自行修改。收訊對象尚未確認，本頁不會開啟 LINE、發送或保存資料。</p>
+    <label for="inquiryDraft">詢價內容</label>
+    <textarea id="inquiryDraft" rows="5" spellcheck="false"></textarea>
+    <div class="draft-actions">
+      <button type="button" id="copyDraftBtn" class="line-btn">複製草稿</button>
+      <button type="button" id="selectDraftBtn" class="draft-secondary">選取全文</button>
+      <button type="button" id="closeDraftBtn" class="draft-secondary">關閉草稿</button>
+    </div>
+    <p id="copyStatus" role="status" aria-live="polite"></p>
+  </section>
+  <section id="productGrid" class="product-grid" aria-label="示例商品"></section>
 </main>
 
 <section class="line-cta">
   <div class="wrap line-cta-inner">
-    <h2>想問現貨、尺寸、價格？</h2>
-    <p>直接加 LINE，傳商品名稱給我們，回覆更快。</p>
-    <a class="line-big-btn" href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">
-      LINE 立即詢問
-    </a>
+    <h2>詢價前先確認</h2>
+    <p>實物版本、檢驗標識、價格、庫存及負責人確認後才另行開放正式聯絡。</p>
+    <a class="btn-primary" href="#products">返回商品</a>
   </div>
 </section>
 
@@ -103,11 +108,9 @@
   <div class="wrap footer-inner">
     <div>
       <strong>MotoOne Helmet Store</strong><br>
-      精選安全帽展示與詢問平台
+      安全帽示例展示（未開放訂單）
     </div>
-    <div class="footer-links">
-      <a href="https://line.me/R/ti/p/~jimmy141319" target="_blank" rel="noopener">LINE</a>
-    </div>
+    
   </div>
 </footer>
 
